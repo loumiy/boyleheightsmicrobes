@@ -23,7 +23,7 @@ python3 -m http.server
 | To change… | Edit |
 |---|---|
 | Overview page text | `index.html` |
-| Report text and figures | `report.md` (Markdown, as exported from Google Docs; images are embedded) |
+| Report text and figures | `report.md` (Markdown, as exported from Google Docs). Put full-size figures in `report_images/originals/` (not published), run `scripts/shrink_report_images.py` (below), and link the web copy as `![alt text](report_images/name.png)`. Use one `#` heading, which becomes the page title; every section must be a `##` heading, since the page hides `#` headings and builds its contents list from `##` |
 | Overview hero photo | `assets/img/la-river.jpg` |
 | Figures used outside the report | `assets/figures/` |
 | Styles | `assets/css/style.css` (then run `scripts/stamp_assets.py`, below) |
@@ -45,6 +45,14 @@ python3 scripts/build_data.py --skip-images         # only rewrite samples.json
 ```
 
 The script picks each sample's representative micrograph from the in-focus half of its image set: the image whose cell count is closest to the set's median. All micrographs get the same brightness stretch, so samples can be compared by eye.
+
+## Shrink the report figures
+
+Exported figures are often tens of megabytes. `scripts/shrink_report_images.py` writes a copy of every image in `report_images/originals/` to `report_images/`, at most 2000 px on its long side, as a PNG or a JPEG, whichever is smaller. If a figure's extension changes, the script names the `report.md` link to update.
+
+```sh
+python3 scripts/shrink_report_images.py
+```
 
 ## Before you push: stamp the CSS/JS versions
 
