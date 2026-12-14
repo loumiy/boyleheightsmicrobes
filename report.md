@@ -1,5 +1,7 @@
 # Boyle Heights Lineage Fire \- Microbiology Report
 
+## Brief summary
+
 The Lineage Logistics Warehouse burned in June 2026\. This refrigerated warehouse stored a large amount of frozen food, which went rancid. We conducted in-depth microscopy and DNA sequencing analysis on water samples taken from the warehouse, drain water, and LA River during and after firefighting efforts. We found:
 
 **1 \- This was a historic release of bacteria into the LA River.**   
