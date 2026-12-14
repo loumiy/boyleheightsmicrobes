@@ -329,6 +329,10 @@ dialog.lightbox .lightbox__close {
 .report li::marker { color: var(--orange); }
 .report sup { line-height: 0; }
 
+.report table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 15px; line-height: 1.45; }
+.report th, .report td { border: 1px solid var(--ink); padding: 8px 12px; text-align: left; vertical-align: top; color: #262a2e; }
+.report th { font-weight: 700; }
+
 .report figure { margin: 36px 0 40px; }
 .report figure img {
   display: block; width: 100%;
