@@ -1,11 +1,12 @@
 # Boyle Heights Microbes
 
-A static website for the Caltech microbiology report on the June 2026 Lineage Logistics warehouse fire in Boyle Heights. It has four pages:
+A static website for the Caltech microbiology report on the June 2026 Lineage Logistics warehouse fire in Boyle Heights. It has five pages:
 
 - **Overview** (`index.html`): a hand-written landing page with the key findings.
 - **Report** (`report.html`): the full text of `report.md`, with a table of contents.
-- **Bacteria browser** (`browser.html`): a Krona chart, micrograph and measurements for every sample.
+- **Data Viewer** (`browser.html`): a Krona chart, micrograph and measurements for every sample.
 - **Sample Map** (`map.html`): an OpenStreetMap view of the four sample sites. Clicking a site shows its Krona chart and micrograph, with a date menu when the site was sampled more than once.
+- **Contact** (`contact.html`): who to write to about the results.
 
 Plain HTML, CSS and JavaScript with no build step. Leaflet and marked are copied into `assets/vendor/`.
 

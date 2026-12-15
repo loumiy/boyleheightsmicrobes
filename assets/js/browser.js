@@ -1,4 +1,4 @@
-/* Bacteria browser: sample list + Krona viewer. URL hash = sample id (e.g. #L5). */
+/* Data Viewer: sample list + Krona viewer. URL hash = sample id (e.g. #L5). */
 (function () {
   "use strict";
   const { loadData, fmtDate, fmtDateLong, fmtDay, esc, siteDot, statsHTML, kronaHTML,
@@ -109,7 +109,7 @@
   function renderSample(s) {
     const site = data.sites[s.site];
     const sameSite = ordered.filter((x) => x.site === s.site);
-    document.title = `${s.id} · ${site.label}, ${fmtDate(s.date)} · Bacteria browser`;
+    document.title = `${s.id} · ${site.label}, ${fmtDate(s.date)} · Data Viewer`;
     viewEl.innerHTML = `<div class="sample-view__inner">
       <header class="sample-head">
         <div>

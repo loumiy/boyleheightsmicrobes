@@ -115,9 +115,8 @@
     document.title = "Map · Boyle Heights Microbes";
     panel.innerHTML = `<div class="panel__inner">
       <header>
-        <div class="eyebrow">Sample sites</div>
-        <h2>Where we sampled</h2>
-        <p class="panel__desc">Firefighting water from the Lineage warehouse ran through storm drains and into the LA River at the spout.
+        <h2>Sample locations</h2>
+        <p class="panel__desc">Firefighting water from the Lineage warehouse traveled through storm drains and into the LA River at drain DDI0026.
           Select a site on the map or below to see its bacteria and a micrograph.</p>
       </header>
       <ul class="site-picker">
@@ -189,6 +188,6 @@
         <h3>Microscopy</h3>
         ${micrographHTML(s)}
       </section>
-      <div class="open-links"><a href="browser.html#${s.id}">Open in the Bacteria browser →</a></div>`;
+      <div class="open-links"><a href="browser.html#${s.id}">Open in the Data Viewer →</a></div>`;
   }
 })();

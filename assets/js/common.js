@@ -1,4 +1,4 @@
-/* Shared helpers for the Bacteria browser and the map. */
+/* Shared helpers for the Data Viewer and the map. */
 (function () {
   "use strict";
 
@@ -68,11 +68,19 @@
     </dl>`;
   }
 
+  /* Unsequenced samples that point to a sequenced stand-in. "#L14" works on both
+     the Data Viewer and the map, which route on the URL hash. */
+  const NOT_SEQUENCED_SEE_ALSO = {
+    L4: `For a representative upstream sample, see sample <a href="#L14">L14</a>.`,
+  };
+
   function kronaHTML(s) {
     if (!s.krona) {
+      const seeAlso = NOT_SEQUENCED_SEE_ALSO[s.id] ? ` ${NOT_SEQUENCED_SEE_ALSO[s.id]}` : "";
       return `<div class="krona-frame krona-frame--empty"><div class="krona-empty">
         <strong>Not sequenced</strong>
-        <span>This sample was imaged by microscopy but its DNA was not sequenced, so there is no community profile.</span>
+        <span>This sample was imaged by microscopy but we could not recover sufficient DNA for metagenomic sequencing.
+          Therefore, we cannot report a community profile.${seeAlso}</span>
       </div></div>`;
     }
     return `<div class="krona-frame">
