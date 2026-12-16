@@ -47,7 +47,8 @@
     const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
     const muted = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR, className: "tiles-muted" });
     const color = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR });
-    muted.addTo(map);
+    // Keep the OSM colors visible so the river is rendered in its native blue.
+    color.addTo(map);
     L.control.layers({ "OpenStreetMap (muted)": muted, "OpenStreetMap (color)": color }, null, { position: "topright" }).addTo(map);
     L.control.scale({ position: "bottomright" }).addTo(map);
 
@@ -57,6 +58,41 @@
     drain.bindTooltip("Storm drain route from the warehouse to the river (approximate)", {
       sticky: true, className: "drain-label",
     });
+    const drainArrowIndex = Math.floor(data.drain_path.length / 2);
+    const drainArrowTip = data.drain_path[drainArrowIndex];
+    const drainArrowFrom = data.drain_path[drainArrowIndex - 1];
+    const drainDirection = [
+      drainArrowTip[0] - drainArrowFrom[0],
+      drainArrowTip[1] - drainArrowFrom[1],
+    ];
+    const drainLength = Math.hypot(...drainDirection);
+    const drainUnit = drainDirection.map((v) => v / drainLength);
+    const drainBase = [
+      drainArrowTip[0] - drainUnit[0] * 0.00035,
+      drainArrowTip[1] - drainUnit[1] * 0.00035,
+    ];
+    const drainWing = [
+      -drainUnit[1] * 0.0002,
+      drainUnit[0] * 0.0002,
+    ];
+    L.polyline([
+      [drainBase[0] + drainWing[0], drainBase[1] + drainWing[1]],
+      drainArrowTip,
+      [drainBase[0] - drainWing[0], drainBase[1] - drainWing[1]],
+    ], {
+      color: "#005be7", weight: 3, opacity: 0.9, lineCap: "round", lineJoin: "round",
+    }).addTo(map);
+
+    // The river flows from the upstream sample toward the downstream sample.
+    L.marker([34.00545, -118.199733], {
+      icon: L.divIcon({
+        className: "map-arrow map-arrow--river",
+        html: '<span aria-hidden="true">➜</span><span class="map-arrow__label">Flow direction</span>',
+        iconSize: [126, 30], iconAnchor: [15, 15],
+      }),
+      interactive: false,
+      keyboard: false,
+    }).addTo(map);
 
     for (const k of SITE_ORDER) {
       const site = data.sites[k];
@@ -88,6 +124,19 @@
       return div;
     };
     legend.addTo(map);
+
+    const home = L.control({ position: "topleft" });
+    home.onAdd = () => {
+      const button = L.DomUtil.create("button", "map-home-button leaflet-bar-part");
+      button.type = "button";
+      button.title = "Recenter map";
+      button.setAttribute("aria-label", "Recenter map");
+      button.innerHTML = "⌂";
+      L.DomEvent.disableClickPropagation(button);
+      L.DomEvent.on(button, "click", fitAll);
+      return button;
+    };
+    home.addTo(map);
 
     fitAll();
     window.addEventListener("resize", () => map.invalidateSize());

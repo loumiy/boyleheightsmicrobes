@@ -336,6 +336,42 @@ dialog.lightbox .lightbox__close {
 .report li::marker { color: var(--orange); }
 .report sup { line-height: 0; }
 
+.report-figure-hover {
+  position: relative;
+  display: inline-block;
+  color: var(--orange-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+.report-figure-hover:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.report-figure-hover__popup {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: min(360px, 70vw);
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s ease;
+}
+.report-figure-hover__popup img { display: block; width: 100%; height: auto; }
+.report-figure-hover:hover .report-figure-hover__popup,
+.report-figure-hover:focus .report-figure-hover__popup,
+.report-figure-hover:focus-within .report-figure-hover__popup {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
 .report table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 15px; line-height: 1.45; }
 .report th, .report td { border: 1px solid var(--ink); padding: 8px 12px; text-align: left; vertical-align: top; color: #262a2e; }
 .report th { font-weight: 700; }
@@ -540,6 +576,39 @@ dialog.lightbox .lightbox__close {
 .leaflet-tooltip.site-label::before { display: none; }
 .leaflet-tooltip.drain-label { font: 500 13px/1.4 var(--font); color: var(--ink); }
 
+.map-arrow {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.map-arrow span {
+  display: block;
+  color: #101b36;
+  font: 700 24px/1 var(--font);
+  text-shadow: 0 0 2px #fff, 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.map-arrow--river {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 126px;
+  white-space: nowrap;
+}
+.map-arrow--river > span:first-child {
+  color: #101010;
+  transform: rotate(45deg);
+  font-size: 30px;
+}
+.map-arrow--river .map-arrow__label {
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  box-shadow: none;
+  color: var(--ink);
+  font: 700 13px/1.4 var(--font);
+}
+
 .map-legend {
   background: rgba(255, 255, 255, 0.96);
   padding: 10px 12px; border-radius: var(--radius);
@@ -553,6 +622,19 @@ dialog.lightbox .lightbox__close {
 .map-legend .line { width: 18px; height: 0; border-top: 3px dashed var(--drain); }
 
 .leaflet-container { font-family: var(--font); }
+.map-home-button {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 700 21px/28px Arial, sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+.map-home-button:hover { background: #f4f4f2; color: var(--orange-ink); }
+.map-home-button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
 .tiles-muted { filter: grayscale(0.9) contrast(0.9) brightness(1.06); }
 .leaflet-control-attribution { font-size: 11px; }
 
