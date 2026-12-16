@@ -9,7 +9,7 @@
     content="An overview of the microbiology investigation following the 2026 Boyle Heights warehouse fire.">
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23ff6c0c'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=d52a52bd">
+  <link rel="stylesheet" href="assets/css/style.css?v=overview-board-1">
 </head>
 
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P834LBNF"></script>
@@ -33,53 +33,44 @@
     </div>
   </header>
   <main>
-    <section class="overview-hero">
-      <div class="overview-hero__copy">
-        <h1>Boyle Heights Fire: LA River Microbiology</h1>
-        <p class="overview-hero__lede">On June 17, 2026, a fire broke out at the Lineage Logistics cold-storage
-          warehouse in Boyle Heights and burned for 8 days. Much of the water used to fight it carried rotting food
-          through storm drains into the LA River. We analyzed water samples taken during and after the fire to look for
-          the amount and types of bacteria present.</p>
-        <div class="hero__actions"><a class="btn btn--primary" href="report.html">Full report<span
-              aria-hidden="true">→</span></a><a class="btn" href="browser.html">Data Viewer</a></div>
+    <section class="overview-board" aria-labelledby="overview-title">
+      <div class="overview-board__title">
+        <h1 id="overview-title">Boyle Heights Fire: LA River Microbiology</h1>
       </div>
-      <figure class="overview-hero__figure"><img src="assets/figures/microscopy.jpg"
-          alt="Paneled fluorescence microscopy figure showing bacteria upstream, near the warehouse, at the spout, and downstream from the fire runoff."
-          width="1200" height="900"><span class="panel-label panel-label--a">Bacteria upstream of the spout</span><span
-          class="panel-label panel-label--d">Bacteria downstream of the spout</span>
-        <figcaption>DNA-stained bacteria from samples collected around the fire site. A: Bacteria upstream of the spout.
-          B: Bacteria from a sample near the warehouse. C: Bacteria from the spout. D: Bacteria downstream of the
-          spout. <a href="browser.html#L6">Data Viewer</a></figcaption>
-      </figure>
-      <small class="overview-hero__photo-credit">Photo: Tris Caro</small>
-    </section>
-    <section class="overview-findings" aria-labelledby="findings-title">
-      <div class="overview-section-head">
-        <h2 id="findings-title">Firefighting Runoff from the June 2026 Boyle Heights Warehouse Fire Contaminated the LA
-          River</h2>
-        <p>The Lineage Logistics Warehouse burned in June 2026. This refrigerated warehouse stored food, which went
-          rancid. Bacteria growing on the food were then resuspended in firefighting water, which flowed into the LA
-          river. We analyzed water samples taken from the warehouse, drain water, and LA River during and after the
-          fire. We found:</p>
-      </div>
-      <div class="finding-grid">
+      <div class="overview-board__content">
+        <section class="overview-findings" aria-labelledby="findings-title">
+          <div class="overview-section-head">
+            <h2 id="findings-title">Key findings</h2>
+            <p>On June 17, 2026, a fire broke out at the Lineage Logistics cold-storage warehouse in Boyle Heights. Firefighting <strong>runoff from the warehouse fire contaminated the LA River.</strong> We analyzed water samples taken during and after the fire to look for the amount and types of bacteria present. We found:</p>
+          </div>
+          <div class="finding-grid">
         <article class="finding-card finding-card--accent"><strong>70×</strong><span>more bacteria than normal LA River
             water</span>
-          <p>This historic release reached concentrations similar to sewage and wastewater: more than a billion bacteria
+          <p>This historic release reached concentrations similar to sewage: more than a billion bacteria
             in a single teaspoon.</p>
         </article>
         <article class="finding-card"><strong>E. coli</strong><span>and other potential human pathogens detected</span>
           <p>E. coli and Enterococcus tests throughout the LA River, as far as Long Beach, maxed out.</p>
         </article>
-        <article class="finding-card"><strong>Other bacteria</strong><span>with food poisoning and infection
+        <article class="finding-card finding-card--pathogens"><strong>Opportunistic Pathogens</strong><span>with food poisoning and infection
             risks</span>
           <p>The water contained bacteria that can cause illness, especially for immunocompromised people and those
             exposed to high concentrations.</p>
         </article>
-        <article class="finding-card"><strong>Fish kill</strong><span>-</span>
+        <article class="finding-card"><strong>Fish kill</strong><span>and other ecological harm</span>
           <p>Bacteria likely consumed enough oxygen to contribute to fish kills as far downstream as the LA River
             Estuary and Dominguez Gap Wetlands.</p>
         </article>
+          </div>
+        </section>
+        <section class="overview-results" aria-labelledby="results-title">
+          <figure class="overview-hero__figure" aria-labelledby="results-title"><img src="assets/figures/Lineage-Overview.png"
+              alt="Overview graphic showing the Lineage Logistics warehouse fire, firefighting runoff, and its path into the LA River."
+              width="1929" height="1480">
+            <figcaption id="results-title">Overview of the impacts of the Lineage Logistics warehouse fire on the LA River. A) Bacteria (colored in green) upstream of the fire runoff. B) Bacteria in the LA River downstream of the runoff. C) Fish kill event in the Dominguez Gap Wetlands. D) Fecal coliform counts measured at Long Beach West Beach. <a href="report.html">Read the full report →</a></figcaption>
+            <div class="hero__actions"><a class="btn btn--primary" href="report.html">Full report<span aria-hidden="true">→</span></a><a class="btn" href="browser.html">Data Viewer</a></div>
+          </figure>
+        </section>
       </div>
       <div class="overview-credits">
         <p><strong>Data and report prepared by California Institute of Technology scientists:</strong> Tristan Caro,

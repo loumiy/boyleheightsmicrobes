@@ -225,31 +225,36 @@ dialog.lightbox .lightbox__close {
 
 /* ================================================================== OVERVIEW */
 
-.overview-hero { position: relative; width: 100%; max-width: none; margin: 0; padding: 76px max(24px, calc((100vw - 1200px) / 2)) 84px; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 72px; align-items: center; background-image: linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url("../img/la-river.jpg"); background-position: center; background-size: cover; }
-.overview-hero__copy { padding: 28px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.84); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12); backdrop-filter: blur(2px); }
-.overview-hero__photo-credit { position: absolute; right: 24px; bottom: 12px; color: var(--ink-2); font-size: 11px; line-height: 1; }
-.overview-hero h1 { margin: 14px 0 22px; max-width: 10ch; font-size: clamp(44px, 5.5vw, 72px); line-height: .98; letter-spacing: -.045em; }
-.overview-hero__lede { width: 100%; max-width: none; margin: 0 0 30px; color: var(--ink-2); font-size: 20px; line-height: 1.5; }
-.overview-hero__figure { position: relative; margin: 0; }
-.overview-hero__figure img { display: block; width: 100%; aspect-ratio: 1.18; object-fit: cover; border-radius: var(--radius); background: #071718; }
-.overview-hero__figure figcaption { margin-top: 12px; padding: 10px 14px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.84); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12); backdrop-filter: blur(2px); font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
-.overview-findings { padding: 78px max(24px, calc((100vw - 1200px) / 2)) 86px; background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.overview-board { width: 100%; min-height: calc(100vh - var(--header-h)); margin: 0; padding: 18px max(32px, calc((100vw - 1376px) / 2)) 24px; background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url("../img/la-river.jpg"); background-position: center; background-size: cover; }
+.overview-board__title { padding: 12px 20px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(247, 247, 245, 0.9); }
+.overview-board__title h1 { margin-top: 2px; font-size: clamp(30px, 3.6vw, 50px); letter-spacing: -.045em; }
+.overview-board__content { display: grid; grid-template-columns: minmax(280px, .84fr) minmax(0, 1.16fr); gap: 16px; margin-top: 16px; }
+.overview-findings { min-width: 0; padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(247, 247, 245, 0.92); }
 .overview-section-head { max-width: 720px; }
-.overview-findings .overview-section-head { max-width: none; }
-.overview-findings .overview-section-head > p:last-child { max-width: none; }
-.overview-section-head h2 { margin: 10px 0 14px; max-width: none; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.035em; }
+.overview-section-head h2 { margin: 2px 0 6px; max-width: none; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.035em; }
 .overview-section-head > p:last-child { margin: 0; color: var(--ink-2); max-width: 62ch; }
-.finding-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 42px; }
-.finding-card { min-height: 220px; padding: 24px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; display: flex; flex-direction: column; }
+.overview-findings .overview-section-head > p:last-child { font-size: 17px; line-height: 1.3; }
+.finding-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+.finding-card { min-height: 0; padding: 11px 13px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, 1fr); column-gap: 12px; align-items: start; }
 .finding-card--accent { background: var(--orange); border-color: var(--orange); }
-.finding-card strong { font-size: clamp(34px, 4vw, 52px); line-height: 1; letter-spacing: -.045em; }
-.finding-card span { margin-top: 12px; font-size: 15px; font-weight: 700; }
-.finding-card p { margin: auto 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.finding-card strong { grid-row: span 3; align-self: center; font-size: 36px; line-height: 1; letter-spacing: -.045em; }
+.finding-card strong { min-width: 0; overflow-wrap: anywhere; }
+.finding-card--pathogens strong { font-size: 22px; line-height: 1.05; }
+.finding-card span { font-size: 16px; line-height: 1.2; font-weight: 700; }
+.finding-card p { margin: 4px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.3; }
 .finding-card--accent p { color: #42210e; }
-.overview-credits { margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--line-strong); color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.overview-results { min-width: 0; height: 100%; display: flex; flex-direction: column; }
+.overview-results__description { padding: 14px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(255, 255, 255, 0.9); }
+.overview-results__description h2 { margin: 1px 0 4px; font-size: clamp(23px, 2.6vw, 34px); letter-spacing: -.03em; }
+.overview-results__description p:last-child { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.3; }
+.overview-hero__figure { position: relative; display: flex; flex: 1; min-height: 0; flex-direction: column; margin: 0; padding: 8px 8px 92px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(247, 247, 245, 0.92); }
+.overview-hero__figure img { display: block; width: 100%; min-height: 0; flex: 1; object-fit: contain; border-radius: 2px; background: var(--surface-2); }
+.overview-hero__figure figcaption { position: relative; z-index: 2; margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.overview-results .hero__actions { position: absolute; right: 14px; bottom: 14px; left: 14px; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; padding: 8px; border-radius: var(--radius); background: rgba(247, 247, 245, 0.88); }
+.overview-credits { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line-strong); color: var(--ink-2); font-size: 14px; line-height: 1.4; }
 .overview-credits p { margin: 0 0 10px; }
 .overview-credits p:last-child { margin-bottom: 0; }
-.overview-note { max-width: 1200px; margin: 56px auto 88px; padding: 24px 28px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.overview-note { max-width: 1200px; margin: 40px auto 60px; padding: 20px 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius); }
 .overview-note__mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); font-weight: 700; }
 .overview-note p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
 .overview-note .eyebrow { margin: 0; color: var(--ink); }
@@ -265,8 +270,8 @@ dialog.lightbox .lightbox__close {
 .brief-report ul { padding-left: 22px; margin: 0 0 18px; }
 .brief-report li { margin: 4px 0; }
 .brief-report li::marker { color: var(--orange); }
-@media (max-width: 900px) { .overview-hero { grid-template-columns: 1fr; gap: 38px; padding-top: 52px; } .overview-hero h1 { max-width: 12ch; } }
-@media (max-width: 680px) { .overview-findings { padding-left: 16px; padding-right: 16px; } .finding-grid { grid-template-columns: 1fr; } .finding-card { min-height: 180px; } .overview-note { margin: 0 16px 56px; grid-template-columns: auto 1fr; padding: 20px; } .overview-note .text-link { grid-column: 2; } }
+@media (max-width: 900px) { .overview-board__content { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .overview-board { padding: 16px; } .overview-board__title { padding: 16px; } .overview-board__content { margin-top: 16px; gap: 16px; } .overview-findings { padding: 16px; } .finding-card { grid-template-columns: minmax(78px, .38fr) 1fr; } .overview-note { margin: 0 16px 56px; grid-template-columns: auto 1fr; padding: 20px; } .overview-note .text-link { grid-column: 2; } }
 
 .hero {
   max-width: 1200px; margin: 0 auto;
